@@ -269,11 +269,7 @@ class ValidacionService
                 }
             }
             if ($total > $duracionBloque) {
-                $problemas[] = "Los spots suman {$total} s y la pausa dura {$duracionBloque} s.";
-            } elseif ($total < $duracionBloque) {
-                // la pausa comercial debe salir llena: el minimo establecido es su duracion (no puede quedar aire vacio)
-                $problemas[] = "La pausa comercial debe cumplir el mínimo establecido de {$duracionBloque} s y sus spots suman {$total} s (faltan "
-                    . ($duracionBloque - $total) . ' s).';
+                $problemas[] = "Los spots suman {$total} s y la pausa solo dura {$duracionBloque} s (no caben).";
             }
             $contenido = $spots === [] ? 'Sin spots' : count($spots) . " spot(s) · {$total} s de {$duracionBloque} s";
             return [$contenido, array_values(array_unique($problemas)), $videos];

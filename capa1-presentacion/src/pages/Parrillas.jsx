@@ -166,9 +166,9 @@ export function ParrillaDetalle() {
       <Modal abierto={nuevoBloque} titulo="Agregar bloque" onCerrar={() => setNuevoBloque(false)} ancho="max-w-2xl">
         <Formulario textoBoton="Agregar bloque" onCancelar={() => setNuevoBloque(false)} inicial={{ hora_inicio: siguienteHora, tipo: 'PROGRAMA' }}
           campos={[
-            { nombre: 'hora_inicio', etiqueta: 'Hora de inicio', tipo: 'time', requerido: true },
+            { nombre: 'hora_inicio', etiqueta: 'Hora de inicio', tipo: 'time', paso: '1', requerido: true },
             {
-              nombre: 'hora_fin', etiqueta: 'Hora de fin', tipo: 'time', requerido: true,
+              nombre: 'hora_fin', etiqueta: 'Hora de fin', tipo: 'time', paso: '1', requerido: true,
               disabled: (v) => v.tipo === 'PROGRAMA' && !!v.material,
               ayuda: (v) => (v.tipo === 'PROGRAMA' && v.material ? 'Automática: hora de inicio + duración del material.'
                 : v.tipo === 'PAUSA_COMERCIAL' ? 'Elija la hora en que termina la pausa comercial.'
